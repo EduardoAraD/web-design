@@ -1,0 +1,140 @@
+Criar um Design System em código significa organizar cores, tipografia, componentes e padrões reutilizáveis para que todo o sistema tenha a mesma aparência e comportamento. Isso é o que empresas grandes fazem (Google, Apple, Stripe, etc.). 🎨💻
+
+Vou te mostrar como fazer um Design System real e profissional.
+
+1️⃣ Estrutura básica de um Design System
+
+Um design system normalmente tem:
+
+🎨 Fundamentos (Tokens)
+
+São os valores básicos:
+
+Cores
+
+Fontes
+
+Espaçamentos
+
+Bordas
+
+Sombras
+
+Exemplo:
+
+// tokens.ts
+export const colors = {
+  primary: "#2563eb",
+  primaryHover: "#1d4ed8",
+  secondary: "#64748b",
+  success: "#22c55e",
+  danger: "#ef4444",
+  background: "#ffffff",
+  text: "#111827"
+}
+
+export const spacing = {
+  xs: "4px",
+  sm: "8px",
+  md: "16px",
+  lg: "24px",
+  xl: "32px"
+}
+
+export const radius = {
+  sm: "6px",
+  md: "10px",
+  lg: "16px"
+}
+
+
+Isso é a base.
+
+Empresas chamam isso de:
+
+Design Tokens
+
+2️⃣ Componentes reutilizáveis
+
+Depois você cria componentes padrão:
+
+
+Agora todo o sistema usa o mesmo botão.
+
+
+Agora:
+
+bg-primary
+rounded-main
+
+
+Tudo padronizado.
+
+5️⃣ Criando padrões de layout
+
+
+
+Agora todas as páginas ficam iguais.
+
+6️⃣ Estados padrão
+
+Design system precisa de estados:
+
+Hover
+
+Active
+
+Disabled
+
+Error
+
+Exemplo:
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+}
+
+7️⃣ Documentação (muito importante)
+
+Empresas fazem uma página:
+
+/design-system
+
+
+Exemplo:
+
+Botões
+
+Inputs
+
+Cards
+
+Modais
+
+Animações
+
+Isso vira um catálogo.
+
+Exemplo:
+
+<Button>Salvar</Button>
+<Button variant="danger">Excluir</Button>
+
+
+Isso já é um design system.
+
+9️⃣ Nível profissional (o ideal)
+
+Sistema profissional tem:
+
+✔ Tokens
+✔ Componentes
+✔ Variantes
+✔ Temas (dark/light)
+✔ Documentação
+
+E a aplicação desse design system dentro do web design

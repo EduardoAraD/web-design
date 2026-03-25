@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Formação AI Designer | Asimov Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Poppins:wght@400;500;600;700&family=Rethink+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* === CORES (extraídas de asimov.academy-ai-design-formacao.html) === */
+      --color-black: #000000;
+      --color-bg-dark: #030303;
+      --color-bg-surface: #050505;
+      --color-bg-elevated: #070707;
+      --color-bg-card: #111111;
+      --color-white: #ffffff;
+      --color-primary: #EBEBEB;
+      --color-secondary: #9CA3AF;
+      --color-secondary-alt: #a1a1aa;
+      --color-accent: #A367FF;
+      --color-accent-soft: #D09DFF;
+      --color-accent-icon: #7D73FF;
+      --color-accent-icon-alt: #7C77FF;
+      --color-lilac: #A78BFA;
+      --color-button-dark: #32373c;
+      --color-border: rgba(255, 255, 255, 0.05);
+      --color-border-strong: rgba(255, 255, 255, 0.1);
+      --color-badge-bg: rgba(133, 232, 234, 0.05);
+
+      /* === TIPOGRAFIA === */
+      --font-display: 'Rethink Sans', 'Poppins', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-ui: 'Poppins', sans-serif;
+      --font-mono: 'Source Code Pro', monospace;
+      --font-legacy: 'Roboto', sans-serif;
+
+      /* === ESPAÇAMENTOS === */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 60px;
+      --space-3xl: 100px;
+
+      /* === BORDER RADIUS === */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --radius-xl: 24px;
+      --radius-3xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg-dark);
+      color: var(--color-primary);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--space-lg);
+    }
+
+    /* === HEADERS DO DOC === */
+    .doc-header {
+      margin-bottom: var(--space-3xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--color-border-strong);
+    }
+
+    .doc-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: var(--color-white);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: -0.02em;
+    }
+
+    .doc-subtitle {
+      font-size: 1.125rem;
+      color: var(--color-secondary);
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--color-white);
+      margin: 0 0 var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--color-accent);
+      display: inline-block;
+    }
+
+    .section-desc {
+      color: var(--color-secondary);
+      margin-bottom: var(--space-xl);
+      max-width: 60ch;
+    }
+
+    /* === PALETA DE CORES === */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .color-swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .color-swatch-preview {
+      height: 80px;
+      width: 100%;
+    }
+
+    .color-swatch-info {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-bg-card);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+    }
+
+    .color-swatch-name {
+      color: var(--color-white);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .color-swatch-hex {
+      color: var(--color-secondary);
+    }
+
+    /* === FONTES === */
+    .font-showcase {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+    }
+
+    .font-showcase h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-mono);
+    }
+
+    .font-sample {
+      margin-bottom: var(--space-md);
+    }
+
+    .font-sample:last-child {
+      margin-bottom: 0;
+    }
+
+    .font-label {
+      font-size: 0.7rem;
+      color: var(--color-secondary);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* === COMPONENTES === */
+    .component-block {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .component-block h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--color-secondary);
+      margin: 0 0 var(--space-lg);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .component-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 0.5rem 1.25rem;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-soft) 100%);
+      color: var(--color-white);
+      box-shadow: 0 4px 14px rgba(163, 103, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--color-button-dark);
+      color: var(--color-white);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .btn-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: rgba(163, 103, 255, 0.15);
+      color: var(--color-accent-soft);
+      border: 1px solid var(--color-accent-soft);
+    }
+
+    /* Badge / Pílula */
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      background: var(--color-badge-bg);
+      border: 1px solid var(--color-accent-soft);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--color-accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Headings de página */
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--color-white);
+      margin: 0 0 var(--space-md);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--color-secondary);
+      margin: 0 0 var(--space-xl);
+      max-width: 55ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-white);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Lista com ícones */
+    .icon-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+    }
+
+    .icon-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--color-secondary);
+    }
+
+    .icon-list .icon {
+      width: 20px;
+      height: 20px;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* Card de feature */
+    .feature-card {
+      padding: var(--space-lg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: background 0.3s, border-color 0.3s;
+      max-width: 320px;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--color-border-strong);
+    }
+
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(167, 103, 255, 0.1);
+      border: 1px solid rgba(167, 103, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+      color: var(--color-accent);
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--color-white);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--color-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Toggle / FAQ */
+    .toggle-item {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .toggle-title {
+      width: 100%;
+      padding: var(--space-md) 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-white);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toggle-title:hover {
+      color: var(--color-accent-soft);
+    }
+
+    .toggle-content {
+      padding-bottom: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--color-secondary);
+      line-height: 1.6;
+    }
+
+    /* Referência da página original */
+    .ref-note {
+      background: rgba(163, 103, 255, 0.08);
+      border-left: 4px solid var(--color-accent);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-2xl);
+      font-size: 0.9rem;
+      color: var(--color-secondary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .ref-note strong {
+      color: var(--color-accent-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-container">
+    <header class="doc-header">
+      <h1 class="doc-title">Design System — Formação AI Designer</h1>
+      <p class="doc-subtitle">Documentação de cores, fontes e componentes extraídos de <strong>asimov.academy-ai-design-formacao.html</strong>. Use este arquivo como referência para manter consistência visual.</p>
+    </header>
+
+    <!-- CORES -->
+    <section class="section">
+      <h2 class="section-title">Cores</h2>
+      <p class="section-desc">Paleta principal da landing Formação AI Designer. Fundos escuros, texto claro e acento em roxo/lilás.</p>
+
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #000000;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">black</span>
+            <span class="color-swatch-hex">#000000</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #030303;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">bg-dark</span>
+            <span class="color-swatch-hex">#030303</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #050505;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">bg-surface</span>
+            <span class="color-swatch-hex">#050505</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #070707;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">bg-elevated</span>
+            <span class="color-swatch-hex">#070707</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #111111;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">bg-card</span>
+            <span class="color-swatch-hex">#111111</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #ffffff;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">white</span>
+            <span class="color-swatch-hex">#FFFFFF</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #9CA3AF;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">secondary</span>
+            <span class="color-swatch-hex">#9CA3AF</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #A367FF;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">accent</span>
+            <span class="color-swatch-hex">#A367FF</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #D09DFF;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">accent-soft</span>
+            <span class="color-swatch-hex">#D09DFF</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #7D73FF;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">accent-icon</span>
+            <span class="color-swatch-hex">#7D73FF</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #A78BFA;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">lilac</span>
+            <span class="color-swatch-hex">#A78BFA</span>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-swatch-preview" style="background: #32373c;"></div>
+          <div class="color-swatch-info">
+            <span class="color-swatch-name">button-dark</span>
+            <span class="color-swatch-hex">#32373c</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONTES -->
+    <section class="section">
+      <h2 class="section-title">Tipografia</h2>
+      <p class="section-desc">Fontes carregadas na página: <strong>Rethink Sans</strong> (títulos), <strong>DM Sans</strong> (corpo), <strong>Poppins</strong> (UI), <strong>Roboto</strong>, <strong>Source Code Pro</strong> (código).</p>
+
+      <div class="font-showcase">
+        <h3>Rethink Sans — Títulos e display</h3>
+        <div class="font-sample">
+          <div class="font-label">46px / 600 — Hero / Títulos de seção</div>
+          <p style="font-family: var(--font-display); font-size: 46px; font-weight: 600; margin: 0; color: #fff;">Formação AI Designer</p>
+        </div>
+        <div class="font-sample">
+          <div class="font-label">24px / 600 — Subtítulos</div>
+          <p style="font-family: var(--font-display); font-size: 24px; font-weight: 600; margin: 0; color: #fff;">Designs que Fogem do Comum</p>
+        </div>
+        <div class="font-sample">
+          <div class="font-label">14px / 600 — Badge / labels</div>
+          <p style="font-family: var(--font-display); font-size: 14px; font-weight: 600; margin: 0; color: var(--color-accent-soft);">QUEM SERÁ SEU PROFESSOR</p>
+        </div>
+      </div>
+
+      <div class="font-showcase">
+        <h3>DM Sans — Corpo de texto</h3>
+        <div class="font-sample">
+          <div class="font-label">18px / 400 — Parágrafo</div>
+          <p style="font-family: var(--font-body); font-size: 18px; font-weight: 400; margin: 0; color: var(--color-secondary); line-height: 1.6;">Descubra como aplicar as técnicas mais avançadas do mundo de IA para criar sites com designs profissionais — e sem escrever uma única linha de código!</p>
+        </div>
+        <div class="font-sample">
+          <div class="font-label">18px / 600 — Destaque</div>
+          <p style="font-family: var(--font-body); font-size: 18px; font-weight: 600; margin: 0; color: #fff;">construção de páginas funcionais</p>
+        </div>
+      </div>
+
+      <div class="font-showcase">
+        <h3>Poppins — Botões e UI</h3>
+        <div class="font-sample">
+          <div class="font-label">14px / 600 — Botão</div>
+          <p style="font-family: var(--font-ui); font-size: 14px; font-weight: 600; margin: 0;">Matricule-se · Comece agora · Inscreva-se</p>
+        </div>
+      </div>
+
+      <div class="font-showcase">
+        <h3>Source Code Pro — Código / snippets</h3>
+        <div class="font-sample">
+          <div class="font-label">Monospace — CTAs especiais</div>
+          <p style="font-family: var(--font-mono); font-size: 14px; margin: 0; color: var(--color-accent-soft);">print ("Comece hoje mesmo")</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTES -->
+    <section class="section">
+      <h2 class="section-title">Componentes</h2>
+      <p class="section-desc">Elementos reutilizáveis identificados na página: botões, badges, títulos, listas com ícone, cards e toggle (FAQ).</p>
+
+      <div class="component-block">
+        <h4>Botões</h4>
+        <div class="component-row">
+          <a href="#" class="btn btn-primary">Comece agora</a>
+          <a href="#" class="btn btn-secondary">Entrar</a>
+          <a href="#" class="btn btn-ghost">Matricule-se</a>
+          <a href="#" class="btn btn-code">print ("Comece hoje mesmo")</a>
+        </div>
+      </div>
+
+      <div class="component-block">
+        <h4>Badge / Pílula</h4>
+        <div class="component-row">
+          <span class="badge">Quem será seu professor</span>
+          <span class="badge">Apresentando os Blocos</span>
+          <span class="badge">Feita para você</span>
+        </div>
+      </div>
+
+      <div class="component-block">
+        <h4>Hero — Título e subtítulo</h4>
+        <p class="badge" style="margin-bottom: 16px;">Badge opcional</p>
+        <h1 class="hero-title">Formação AI Designer</h1>
+        <p class="hero-subtitle">Descubra como aplicar as técnicas mais avançadas do mundo de IA para criar sites com designs profissionais — e sem escrever uma única linha de código!</p>
+      </div>
+
+      <div class="component-block">
+        <h4>Lista com ícones (inline)</h4>
+        <ul class="icon-list">
+          <li><span class="icon" aria-hidden="true">✓</span> 15h</li>
+          <li><span class="icon" aria-hidden="true">✓</span> Certificado de Conclusão</li>
+        </ul>
+      </div>
+
+      <div class="component-block">
+        <h4>Cards de feature (O que você vai aprender)</h4>
+        <div class="component-row" style="flex-wrap: wrap;">
+          <div class="feature-card">
+            <div class="feature-card-icon">⌗</div>
+            <h3>Código Limpo</h3>
+            <p>Criar LPs com código limpo sem precisar ser um programador senior.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon">◇</div>
+            <h3>Animações Avançadas</h3>
+            <p>Gerar animações CSS/JS que page builders comuns não conseguem fazer nativamente.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon">◆</div>
+            <h3>Replicar Identidade</h3>
+            <p>Extrair e replicar a identidade visual de qualquer referência com perfeição.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="component-block">
+        <h4>Toggle / FAQ</h4>
+        <div class="toggle-item">
+          <button type="button" class="toggle-title">O que é a "Formação AI Web Designer"? <span aria-hidden="true">▼</span></button>
+          <div class="toggle-content">É um treinamento focado em utilizar a Inteligência Artificial para escrever o código (HTML/CSS/JS) de interfaces web. Diferente de cursos de "design" que focam em imagens, aqui o foco é <strong>construção de páginas funcionais</strong>. Você vai aprender a orquestrar a IA para criar layouts baseados em Design Systems sólidos.</div>
+        </div>
+        <div class="toggle-item">
+          <button type="button" class="toggle-title">Isso funciona com WordPress/Elementor? <span aria-hidden="true">▼</span></button>
+          <div class="toggle-content">Sim. Uma das grandes vantagens dessa metodologia é criar "widgets" ou seções em HTML/CSS/JS puro (gerados pela IA) e inseri-los dentro do Elementor ou WordPress.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VARIÁVEIS CSS -->
+    <section class="section">
+      <h2 class="section-title">Variáveis CSS (resumo)</h2>
+      <p class="section-desc">Use no seu projeto para manter consistência. Defina em <code>:root</code> e reuse com <code>var(--nome)</code>.</p>
+      <div class="component-block">
+        <pre style="margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--color-secondary); overflow-x: auto; white-space: pre-wrap;">
+/* Cores */
+--color-black: #000000;
+--color-bg-dark: #030303;
+--color-bg-surface: #050505;
+--color-bg-card: #111111;
+--color-white: #ffffff;
+--color-primary: #EBEBEB;
+--color-secondary: #9CA3AF;
+--color-accent: #A367FF;
+--color-accent-soft: #D09DFF;
+--color-accent-icon: #7D73FF;
+--color-button-dark: #32373c;
+
+/* Fontes */
+--font-display: 'Rethink Sans', 'Poppins', sans-serif;
+--font-body: 'DM Sans', sans-serif;
+--font-ui: 'Poppins', sans-serif;
+--font-mono: 'Source Code Pro', monospace;
+
+/* Espaçamento */
+--space-xs: 4px;   --space-sm: 8px;   --space-md: 16px;
+--space-lg: 24px;  --space-xl: 40px;  --space-2xl: 60px;  --space-3xl: 100px;
+
+/* Border radius */
+--radius-sm: 8px;  --radius-md: 12px;  --radius-pill: 9999px;  --radius-xl: 24px;
+        </pre>
+      </div>
+    </section>
+
+    <div class="ref-note">
+      <strong>Referência:</strong> Este design system foi extraído do arquivo <code>sites/asimov.academy-ai-design-formacao.html</code>. Cores, fontes e componentes refletem a landing da Formação AI Designer da Asimov Academy. Ícones decorativos na página original usam SVGs e Iconify (ex.: solar:code-square-linear, solar:arrow-right-linear). Gradientes de fundo nas seções usam tons escuros com transição suave.
+    </div>
+  </div>
+</body>
+</html>

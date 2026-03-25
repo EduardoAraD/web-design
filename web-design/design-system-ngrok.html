@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — ngrok.com | Componentes, Animações, Cores, Hover Spotlight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       DESIGN TOKENS — Inspirado em ngrok.com
+       Cores, tipografia, espaçamentos, sombras, animações
+       ============================================ */
+    :root {
+      /* Cores — paleta ngrok (dark, blue accent) */
+      --ngrok-bg: #0f172a;
+      --ngrok-bg-elevated: #1e293b;
+      --ngrok-bg-card: #1e293b;
+      --ngrok-bg-card-inner: #0f172a;
+      --ngrok-primary: #3b82f6;
+      --ngrok-primary-hover: #2563eb;
+      --ngrok-primary-glow: rgba(59, 130, 246, 0.4);
+      --ngrok-accent: #6366f1;
+      --ngrok-border: #334155;
+      --ngrok-border-hover: #475569;
+      --ngrok-text: #f8fafc;
+      --ngrok-text-muted: #94a3b8;
+      --ngrok-text-dim: #64748b;
+      --ngrok-white: #ffffff;
+      /* Spotlight / hover */
+      --spotlight-size: 320px;
+      --spotlight-blur: 100px;
+      --spotlight-color: rgba(148, 163, 184, 0.15);
+      --spotlight-accent: rgba(99, 102, 241, 0.12);
+
+      /* Espaçamentos */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+
+      /* Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-2xl: 1.5rem;
+      --radius-3xl: 1.875rem;
+
+      /* Sombras */
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+
+      /* Tipografia */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: 2rem;
+      --font-normal: 400;
+      --font-medium: 500;
+      --font-semibold: 600;
+      --font-bold: 700;
+      --font-extrabold: 800;
+
+      /* Transições */
+      --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+      --duration-150: 150ms;
+      --duration-200: 200ms;
+      --duration-300: 300ms;
+      --duration-500: 500ms;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--ngrok-bg);
+      color: var(--ngrok-text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .doc {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    .doc-header {
+      margin-bottom: var(--space-12);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--ngrok-border);
+    }
+
+    .doc-title {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      margin: 0 0 var(--space-2);
+      letter-spacing: -0.02em;
+    }
+
+    .doc-subtitle {
+      font-size: var(--text-lg);
+      color: var(--ngrok-text-muted);
+      margin: 0;
+    }
+
+    .doc-ref {
+      font-size: var(--text-sm);
+      color: var(--ngrok-text-dim);
+      margin-top: var(--space-4);
+    }
+
+    .section {
+      margin-bottom: var(--space-16);
+    }
+
+    .section-title {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-semibold);
+      margin: 0 0 var(--space-4);
+      color: var(--ngrok-text);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--ngrok-border);
+    }
+
+    .section-desc {
+      color: var(--ngrok-text-muted);
+      margin-bottom: var(--space-6);
+      font-size: var(--text-sm);
+      max-width: 60ch;
+    }
+
+    /* --- Tokens: blocos de referência --- */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+
+    .token-swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--ngrok-border);
+    }
+
+    .token-swatch-preview { height: 56px; width: 100%; }
+    .token-swatch-info {
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--text-xs);
+      font-family: ui-monospace, monospace;
+      color: var(--ngrok-text-muted);
+    }
+
+    .token-swatch-name { color: var(--ngrok-text); font-weight: 600; display: block; margin-bottom: 2px; }
+    .token-code {
+      font-family: ui-monospace, monospace;
+      font-size: var(--text-xs);
+      color: var(--ngrok-text-muted);
+      background: var(--ngrok-bg-elevated);
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ngrok-border);
+      overflow-x: auto;
+    }
+
+    /* ============================================
+       CARDS COM HOVER QUE SEGUE O MOUSE (SPOTLIGHT)
+       Técnica: CSS vars --mouse-x, --mouse-y + JS
+       ============================================ */
+    .spotlight-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-6);
+      position: relative;
+    }
+
+    .spotlight-card {
+      position: relative;
+      height: 100%;
+      min-height: 260px;
+      background: var(--ngrok-bg-card);
+      border-radius: var(--radius-3xl);
+      padding: 1px;
+      overflow: hidden;
+      /* Valores iniciais para --mouse-x e --mouse-y (evita quebra antes do primeiro move) */
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    /* Borda luminosa que segue o mouse (camada atrás do conteúdo) */
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      width: var(--spotlight-size);
+      height: var(--spotlight-size);
+      left: calc(var(--spotlight-size) / -2);
+      top: calc(var(--spotlight-size) / -2);
+      background: var(--spotlight-color);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-500) var(--ease-out);
+      transform: translate( var(--mouse-x), var(--mouse-y) );
+      filter: blur(var(--spotlight-blur));
+      z-index: 0;
+    }
+
+    /* Spotlight colorido (camada acima do conteúdo, baixa opacidade) */
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      width: calc(var(--spotlight-size) * 1.2);
+      height: calc(var(--spotlight-size) * 1.2);
+      left: calc(var(--spotlight-size) * 0.6 * -1);
+      top: calc(var(--spotlight-size) * 0.6 * -1);
+      background: var(--spotlight-accent);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-500) var(--ease-out);
+      transform: translate( var(--mouse-x), var(--mouse-y) );
+      filter: blur(var(--spotlight-blur));
+      z-index: 2;
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 0.6;
+    }
+
+    .spotlight-card-inner {
+      position: relative;
+      height: 100%;
+      background: var(--ngrok-bg-card-inner);
+      border-radius: inherit;
+      padding: var(--space-6);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spotlight-card h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-semibold);
+      margin: 0 0 var(--space-2);
+      color: var(--ngrok-text);
+    }
+
+    .spotlight-card p {
+      font-size: var(--text-sm);
+      color: var(--ngrok-text-muted);
+      margin: 0 0 var(--space-4);
+      flex: 1;
+    }
+
+    .spotlight-card .card-link {
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      color: var(--ngrok-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: color var(--duration-200);
+    }
+
+    .spotlight-card .card-link:hover {
+      color: var(--ngrok-primary-hover);
+    }
+
+    /* ============================================
+       COMPONENTES: Botões
+       ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      line-height: 1;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color var(--duration-150), transform var(--duration-150), box-shadow var(--duration-200);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--ngrok-primary);
+      color: var(--ngrok-white);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--ngrok-primary-hover);
+      box-shadow: 0 0 20px var(--ngrok-primary-glow);
+    }
+
+    .btn-secondary {
+      background: var(--ngrok-bg-elevated);
+      color: var(--ngrok-text);
+      border: 1px solid var(--ngrok-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--ngrok-border-hover);
+      background: #334155;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ngrok-text-muted);
+    }
+    .btn-ghost:hover:not(:disabled) { color: var(--ngrok-text); background: rgba(255,255,255,0.05); }
+
+    /* ============================================
+       COMPONENTES: Inputs
+       ============================================ */
+    .input {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      padding: var(--space-2) var(--space-4);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      color: var(--ngrok-text);
+      background: var(--ngrok-bg-elevated);
+      border: 1px solid var(--ngrok-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--duration-150), box-shadow var(--duration-150);
+    }
+
+    .input::placeholder { color: var(--ngrok-text-dim); }
+    .input:hover:not(:disabled) { border-color: var(--ngrok-border-hover); }
+    .input:focus {
+      outline: none;
+      border-color: var(--ngrok-primary);
+      box-shadow: 0 0 0 3px var(--ngrok-primary-glow);
+    }
+
+    /* ============================================
+       ANIMAÇÕES
+       ============================================ */
+    .animate-fade-in {
+      animation: fadeIn var(--duration-300) var(--ease-out) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-glow-pulse {
+      animation: glowPulse 2.5s var(--ease-out) infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px var(--ngrok-primary-glow); }
+      50% { box-shadow: 0 0 32px var(--ngrok-primary-glow); }
+    }
+
+    /* ============================================
+       BACKGROUNDS (gradientes / padrões estilo ngrok)
+       ============================================ */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .bg-gradient-hero {
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+                 radial-gradient(ellipse 60% 40% at 80% 50%, rgba(99, 102, 241, 0.08), transparent),
+                 var(--ngrok-bg);
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern">
+  <div class="doc">
+    <header class="doc-header">
+      <h1 class="doc-title">Design System — ngrok.com</h1>
+      <p class="doc-subtitle">Mapeamento de componentes, animações, cores, backgrounds e estilos. Inclui o efeito de hover que segue o mouse nos cards (spotlight).</p>
+      <p class="doc-ref">Referência: <a href="https://ngrok.com/" target="_blank" rel="noopener" style="color: var(--ngrok-primary);">https://ngrok.com/</a></p>
+    </header>
+
+    <!-- 1. Cores -->
+    <section class="section">
+      <h2 class="section-title">1. Cores (Design Tokens)</h2>
+      <p class="section-desc">Paleta principal: fundo escuro (slate), azul primário, bordas e texto em tons de cinza.</p>
+      <div class="tokens-grid">
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-bg);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-bg</span>#0f172a</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-bg-elevated);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-bg-elevated</span>#1e293b</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-primary);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-primary</span>#3b82f6</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-accent);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-accent</span>#6366f1</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-border);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-border</span>#334155</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-text);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-text</span>#f8fafc</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--ngrok-text-muted);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">ngrok-text-muted</span>#94a3b8</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Cards com hover que segue o mouse -->
+    <section class="section">
+      <h2 class="section-title">2. Cards — Hover que segue o mouse (Spotlight)</h2>
+      <p class="section-desc">O efeito usa duas variáveis CSS (<code>--mouse-x</code> e <code>--mouse-y</code>) atualizadas por JavaScript. Dois pseudo-elementos (<code>::before</code> e <code>::after</code>) são círculos com <code>blur</code> e <code>transform: translate(var(--mouse-x), var(--mouse-y))</code>, ficando visíveis no hover. Assim o “brilho” acompanha o cursor.</p>
+      <div class="spotlight-container" id="spotlightContainer">
+        <article class="spotlight-card" data-spotlight-card>
+          <div class="spotlight-card-inner">
+            <div>
+              <h3>Put your local app on a public URL</h3>
+              <p>Share localhost with the world. One command, secure tunnel.</p>
+            </div>
+            <a href="#0" class="card-link">Share localhost →</a>
+          </div>
+        </article>
+        <article class="spotlight-card" data-spotlight-card>
+          <div class="spotlight-card-inner">
+            <div>
+              <h3>Deliver and secure APIs</h3>
+              <p>API Gateway with auth, rate limits, and traffic policy.</p>
+            </div>
+            <a href="#0" class="card-link">API Gateway →</a>
+          </div>
+        </article>
+        <article class="spotlight-card" data-spotlight-card>
+          <div class="spotlight-card-inner">
+            <div>
+              <h3>Route traffic to any AI model</h3>
+              <p>AI Gateway. One endpoint, any provider.</p>
+            </div>
+            <a href="#0" class="card-link">AI Gateway →</a>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top: var(--space-6);">
+        <h4 style="font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-2);">Como funciona (resumo)</h4>
+        <pre class="token-code">// 1. JavaScript: em pointermove, para cada card calcula posição do mouse
+//    relativa ao card e define --mouse-x e --mouse-y em px.
+card.style.setProperty('--mouse-x', (clientX - rect.left) + 'px');
+card.style.setProperty('--mouse-y', (clientY - rect.top) + 'px');
+
+// 2. CSS: pseudo-elementos com círculo grande + blur, posicionados com
+//    transform: translate(var(--mouse-x), var(--mouse-y)). No hover, opacity 1.</pre>
+      </div>
+    </section>
+
+    <!-- 3. Botões -->
+    <section class="section">
+      <h2 class="section-title">3. Botões</h2>
+      <p class="section-desc">Primary (azul), secondary (borda) e ghost. Hover com leve elevação e glow no primary.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;">
+        <button type="button" class="btn btn-primary">Get started (for free)</button>
+        <button type="button" class="btn btn-secondary">Read the docs</button>
+        <button type="button" class="btn btn-ghost">Ghost</button>
+      </div>
+    </section>
+
+    <!-- 4. Inputs -->
+    <section class="section">
+      <h2 class="section-title">4. Inputs</h2>
+      <p class="section-desc">Campo escuro com borda e focus ring azul.</p>
+      <input type="text" class="input" placeholder="Placeholder" />
+    </section>
+
+    <!-- 5. Animações -->
+    <section class="section">
+      <h2 class="section-title">5. Animações</h2>
+      <p class="section-desc">Fade-in ao entrar e pulse de glow (exemplo em botão).</p>
+      <button type="button" class="btn btn-primary animate-glow-pulse">Glow pulse</button>
+      <div class="animate-fade-in" style="margin-top: var(--space-4); padding: var(--space-4); background: var(--ngrok-bg-elevated); border-radius: var(--radius-md); width: 200px;">animate-fade-in</div>
+    </section>
+
+    <!-- 6. Backgrounds -->
+    <section class="section">
+      <h2 class="section-title">6. Backgrounds</h2>
+      <p class="section-desc">Grid sutil (.bg-grid-pattern) e gradiente radial para hero (.bg-gradient-hero). Esta página usa .bg-grid-pattern no body.</p>
+      <div class="bg-gradient-hero" style="height: 160px; border-radius: var(--radius-lg); border: 1px solid var(--ngrok-border);"></div>
+    </section>
+
+    <!-- 7. Tipografia e espaçamentos -->
+    <section class="section">
+      <h2 class="section-title">7. Tipografia e espaçamentos</h2>
+      <p class="section-desc">Fonte: Inter. Escala de tamanhos (--text-xs a --text-3xl) e espaços (--space-1 a --space-16).</p>
+      <pre class="token-code">--text-xs: 0.75rem;  --text-sm: 0.875rem;  --text-base: 1rem;
+--text-lg: 1.125rem; --text-xl: 1.25rem;   --text-2xl: 1.5rem;  --text-3xl: 2rem;
+--space-1 a --space-16 (4px até 64px)</pre>
+    </section>
+  </div>
+
+  <script>
+    (function() {
+      // Hover que segue o mouse nos cards (spotlight)
+      var container = document.getElementById('spotlightContainer');
+      if (!container) return;
+
+      var cards = container.querySelectorAll('[data-spotlight-card]');
+
+      function setMousePosition(ev) {
+        var clientX = ev.clientX;
+        var clientY = ev.clientY;
+        cards.forEach(function(card) {
+          var rect = card.getBoundingClientRect();
+          var x = clientX - rect.left;
+          var y = clientY - rect.top;
+          card.style.setProperty('--mouse-x', x + 'px');
+          card.style.setProperty('--mouse-y', y + 'px');
+        });
+      }
+
+      container.addEventListener('pointermove', setMousePosition);
+    })();
+  </script>
+</body>
+</html>

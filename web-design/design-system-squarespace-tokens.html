@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Design Tokens & Componentes | Baseado em pt.squarespace.html</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       DESIGN TOKENS (Fundamentos do Design System)
+       Estrutura conforme txt.txt + inspiração pt.squarespace.html
+       ============================================ */
+    :root {
+      /* --- Cores (Tokens) --- */
+      --color-primary: #111827;
+      --color-primary-hover: #1d4ed8;
+      --color-secondary: #64748b;
+      --color-success: #22c55e;
+      --color-danger: #ef4444;
+      --color-warning: #f59e0b;
+      --color-background: #ffffff;
+      --color-background-alt: #f8fafc;
+      --color-text: #111827;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-border-strong: #cbd5e1;
+      /* Squarespace-inspired neutros (pt.squarespace.html) */
+      --color-neutral-900: #0f172a;
+      --color-neutral-800: #1e293b;
+      --color-neutral-700: #334155;
+      --color-neutral-600: #475569;
+      --color-neutral-500: #64748b;
+      --color-neutral-400: #94a3b8;
+      --color-neutral-300: #cbd5e1;
+      --color-neutral-200: #e2e8f0;
+      --color-neutral-100: #f1f5f9;
+      --color-neutral-50: #f8fafc;
+      --color-icon-dark: #343434;
+
+      /* --- Espaçamentos (Tokens) --- */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      --space-3xl: 64px;
+
+      /* --- Bordas / Radius (Tokens) --- */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      /* --- Sombras (Tokens) --- */
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+      /* --- Tipografia (Tokens) --- */
+      --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+      --line-height-tight: 1.25;
+      --line-height-normal: 1.5;
+      --line-height-relaxed: 1.625;
+    }
+
+    /* Tema escuro (opcional - nível profissional) */
+    [data-theme="dark"] {
+      --color-primary: #3b82f6;
+      --color-primary-hover: #2563eb;
+      --color-background: #0f172a;
+      --color-background-alt: #1e293b;
+      --color-text: #f8fafc;
+      --color-text-muted: #94a3b8;
+      --color-border: #334155;
+      --color-border-strong: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-background);
+      color: var(--color-text);
+      line-height: var(--line-height-normal);
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: var(--space-3xl) var(--space-lg);
+    }
+
+    .doc-header {
+      margin-bottom: var(--space-3xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .doc-title {
+      font-family: var(--font-sans);
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--color-text);
+    }
+
+    .doc-subtitle {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    .doc-ref {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-top: var(--space-md);
+    }
+
+    .section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .section-title {
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-lg);
+      color: var(--color-text);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-desc {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-xl);
+      font-size: var(--font-size-sm);
+    }
+
+    /* --- Blocos de token --- */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .token-swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-background-alt);
+    }
+
+    .token-swatch-preview {
+      height: 64px;
+      width: 100%;
+    }
+
+    .token-swatch-info {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--font-size-xs);
+      font-family: monospace;
+      color: var(--color-text-muted);
+    }
+
+    .token-swatch-name {
+      color: var(--color-text);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .token-block {
+      background: var(--color-background-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .token-block h4 {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+      color: var(--color-text);
+    }
+
+    .token-code {
+      font-family: monospace;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      background: var(--color-background);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+
+    /* ============================================
+       COMPONENTES REUTILIZÁVEIS
+       ============================================ */
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .component-label {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* --- Botões (com estados: hover, active, disabled, error) --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-sans);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.1s, opacity 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled,
+    .btn.btn--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: #fff;
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--color-primary-hover);
+    }
+
+    .btn--secondary {
+      background: var(--color-secondary);
+      color: #fff;
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: var(--color-neutral-600);
+    }
+
+    .btn--danger {
+      background: var(--color-danger);
+      color: #fff;
+    }
+    .btn--danger:hover:not(:disabled) {
+      background: #dc2626;
+    }
+
+    .btn--success {
+      background: var(--color-success);
+      color: #fff;
+    }
+
+    .btn--outline {
+      background: transparent;
+      border: 2px solid var(--color-border-strong);
+      color: var(--color-text);
+    }
+    .btn--outline:hover:not(:disabled) {
+      background: var(--color-background-alt);
+      border-color: var(--color-text-muted);
+    }
+
+    .btn--inline {
+      background: transparent;
+      box-shadow: none;
+      color: var(--color-text);
+    }
+    .btn--inline:hover:not(:disabled) {
+      background: var(--color-background-alt);
+    }
+
+    .btn--sm {
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--font-size-xs);
+    }
+
+    .btn--lg {
+      padding: var(--space-md) var(--space-xl);
+      font-size: var(--font-size-base);
+    }
+
+    /* --- Inputs --- */
+    .input {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      color: var(--color-text);
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:hover:not(:disabled) {
+      border-color: var(--color-border-strong);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.15);
+    }
+
+    .input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .input.input--error {
+      border-color: var(--color-danger);
+    }
+    .input.input--error:focus {
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .input-helper {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      margin-top: var(--space-xs);
+    }
+
+    .input-helper--error {
+      color: var(--color-danger);
+    }
+
+    /* --- Cards --- */
+    .card {
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      max-width: 320px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-border-strong);
+    }
+
+    .card-title {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      color: var(--color-text);
+    }
+
+    .card-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: var(--line-height-relaxed);
+    }
+
+    /* --- Modais (estrutura) --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: var(--color-background);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      max-width: 400px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--color-border);
+    }
+
+    .modal-title {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+    }
+
+    .modal-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: flex-end;
+    }
+
+    /* --- Padrões de layout (exemplo) --- */
+    .layout-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .layout-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* --- Catálogo / Documentação --- */
+    .catalog-item {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .catalog-item h3 {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm);
+      color: var(--color-text);
+    }
+
+    .catalog-item p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin: 0 0 var(--space-md);
+    }
+
+    .theme-toggle {
+      margin-bottom: var(--space-xl);
+    }
+
+    .theme-toggle button {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-background-alt);
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .theme-toggle button:hover {
+      background: var(--color-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <header class="doc-header">
+      <h1 class="doc-title">Design System — Design Tokens & Componentes</h1>
+      <p class="doc-subtitle">Fundamentos (tokens), componentes reutilizáveis, estados e documentação. Estrutura conforme <strong>txt.txt</strong> e design inspirado em <strong>pt.squarespace.html</strong>.</p>
+      <p class="doc-ref">Referências: sites/pt.squarespace.html (Squarespace PT) · txt.txt (estrutura de Design System)</p>
+    </header>
+
+    <!-- 1. DESIGN TOKENS -->
+    <section class="section">
+      <h2 class="section-title">1. Design Tokens (Fundamentos)</h2>
+      <p class="section-desc">Valores básicos do sistema: cores, espaçamentos, bordas, sombras e tipografia. Tudo padronizado para manter a mesma aparência em todo o produto.</p>
+
+      <h3 style="font-size: 1.1rem; margin-bottom: var(--space-md);">Cores</h3>
+      <div class="tokens-grid">
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-primary);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">primary</span>#111827</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-primary-hover);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">primaryHover</span>#1d4ed8</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-secondary);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">secondary</span>#64748b</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-success);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">success</span>#22c55e</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-danger);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">danger</span>#ef4444</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-background); border: 1px solid var(--color-border);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">background</span>#ffffff</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-text);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">text</span>#111827</div>
+        </div>
+        <div class="token-swatch">
+          <div class="token-swatch-preview" style="background: var(--color-icon-dark);"></div>
+          <div class="token-swatch-info"><span class="token-swatch-name">icon-dark</span>#343434 (SQSP)</div>
+        </div>
+      </div>
+
+      <div class="token-block">
+        <h4>Espaçamentos (spacing)</h4>
+        <div class="token-code">--space-xs: 4px;  --space-sm: 8px;  --space-md: 16px;<br>--space-lg: 24px;  --space-xl: 32px;  --space-2xl: 48px;  --space-3xl: 64px;</div>
+      </div>
+      <div class="token-block">
+        <h4>Bordas / Radius (radius)</h4>
+        <div class="token-code">--radius-sm: 6px;  --radius-md: 10px;  --radius-lg: 16px;  --radius-full: 9999px;</div>
+      </div>
+      <div class="token-block">
+        <h4>Sombras (shadows)</h4>
+        <div class="token-code">--shadow-sm | --shadow-md | --shadow-lg</div>
+      </div>
+      <div class="token-block">
+        <h4>Tipografia</h4>
+        <div class="token-code">--font-sans: 'Outfit', 'Inter', system-ui…  |  --font-body: 'Inter'…<br>--font-size-xs a 2xl  |  --font-weight-normal | medium | semibold | bold</div>
+      </div>
+    </section>
+
+    <!-- 2. COMPONENTES -->
+    <section class="section">
+      <h2 class="section-title">2. Componentes reutilizáveis</h2>
+      <p class="section-desc">Componentes padrão que usam os tokens. Todo o sistema usa o mesmo botão, input, card e modal — tudo padronizado.</p>
+
+      <div class="catalog-item">
+        <h3>Botões</h3>
+        <p>Variantes: primary, secondary, danger, success, outline, inline. Tamanhos: default, sm, lg.</p>
+        <div class="component-row">
+          <button type="button" class="btn btn--primary">Salvar</button>
+          <button type="button" class="btn btn--secondary">Cancelar</button>
+          <button type="button" class="btn btn--danger">Excluir</button>
+          <button type="button" class="btn btn--success">Concluído</button>
+          <button type="button" class="btn btn--outline">Secundário</button>
+          <a href="#" class="btn btn--inline">Link como botão</a>
+        </div>
+        <div class="component-row" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn--primary btn--sm">Pequeno</button>
+          <button type="button" class="btn btn--primary btn--lg">Grande</button>
+        </div>
+      </div>
+
+      <div class="catalog-item">
+        <h3>Inputs</h3>
+        <p>Campo de texto com estados: normal, hover, focus, disabled, error.</p>
+        <div class="layout-stack" style="max-width: 320px;">
+          <div>
+            <span class="component-label">Normal</span>
+            <input type="text" class="input" placeholder="Digite aqui" value="">
+          </div>
+          <div>
+            <span class="component-label">Com helper</span>
+            <input type="email" class="input" placeholder="email@exemplo.com" value="">
+            <p class="input-helper">Mensagem de ajuda opcional.</p>
+          </div>
+          <div>
+            <span class="component-label">Estado erro</span>
+            <input type="text" class="input input--error" placeholder="Campo inválido" value="valor incorreto">
+            <p class="input-helper input-helper--error">Este campo é obrigatório.</p>
+          </div>
+          <div>
+            <span class="component-label">Disabled</span>
+            <input type="text" class="input" placeholder="Desabilitado" value="Não editável" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-item">
+        <h3>Cards</h3>
+        <p>Blocos de conteúdo com borda, radius e sombra (tokens).</p>
+        <div class="component-row">
+          <div class="card">
+            <h4 class="card-title">Título do card</h4>
+            <p class="card-text">Conteúdo de exemplo. Cards usam --radius-lg, --shadow-sm e borda --color-border.</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">Outro card</h4>
+            <p class="card-text">Mantém a mesma aparência em todo o sistema.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-item">
+        <h3>Modal (estrutura)</h3>
+        <p>Overlay + caixa centralizada. Use para confirmações ou formulários.</p>
+        <div class="modal-backdrop" style="position: relative; inset: auto; padding: var(--space-lg); background: var(--color-background-alt); border-radius: var(--radius-lg);">
+          <div class="modal-box" style="max-width: 100%;">
+            <h3 class="modal-title">Título do modal</h3>
+            <p class="modal-text">Conteúdo ou mensagem. Botões de ação abaixo.</p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn--outline">Cancelar</button>
+              <button type="button" class="btn btn--primary">Confirmar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ESTADOS PADRÃO -->
+    <section class="section">
+      <h2 class="section-title">3. Estados padrão</h2>
+      <p class="section-desc">Design system precisa de estados: Hover, Active, Disabled, Error (conforme txt.txt).</p>
+      <div class="token-block">
+        <h4>Botão — Hover e Disabled</h4>
+        <div class="component-row">
+          <button type="button" class="btn btn--primary">Hover me</button>
+          <button type="button" class="btn btn--primary btn--disabled" disabled>Disabled</button>
+        </div>
+        <div class="token-code" style="margin-top: var(--space-md);">
+.btn--primary:hover { background: var(--color-primary-hover); }<br>
+.btn:disabled, .btn--disabled { opacity: 0.5; cursor: not-allowed; }
+        </div>
+      </div>
+      <div class="token-block">
+        <h4>Input — Error</h4>
+        <input type="text" class="input input--error" placeholder="Campo com erro" value="valor inválido">
+        <p class="input-helper input-helper--error">Mensagem de erro.</p>
+      </div>
+    </section>
+
+    <!-- 4. PADRÕES DE LAYOUT -->
+    <section class="section">
+      <h2 class="section-title">4. Padrões de layout</h2>
+      <p class="section-desc">Layouts padronizados para as páginas ficarem consistentes.</p>
+      <div class="layout-stack">
+        <div class="layout-inline">
+          <button type="button" class="btn btn--primary">Ação principal</button>
+          <button type="button" class="btn btn--outline">Secundária</button>
+        </div>
+        <p class="input-helper">.layout-inline: flex + gap (token). .layout-stack: flex column + gap.</p>
+      </div>
+    </section>
+
+    <!-- 5. TEMA (Nível profissional) -->
+    <section class="section">
+      <h2 class="section-title">5. Temas (dark / light)</h2>
+      <p class="section-desc">Sistema profissional inclui temas. Use <code>data-theme="dark"</code> no body ou em um container para alternar.</p>
+      <div class="theme-toggle">
+        <button type="button" id="theme-toggle" aria-pressed="false">Alternar tema escuro</button>
+      </div>
+      <div class="token-block">
+        <div class="token-code">[data-theme="dark"] { --color-background: #0f172a; --color-text: #f8fafc; … }</div>
+      </div>
+    </section>
+
+    <!-- 6. DOCUMENTAÇÃO / CATÁLOGO -->
+    <section class="section">
+      <h2 class="section-title">6. Documentação — Catálogo</h2>
+      <p class="section-desc">Página /design-system com exemplos de uso. Exemplo de API de componente (nível profissional):</p>
+      <div class="token-block">
+        <div class="token-code">
+&lt;Button&gt;Salvar&lt;/Button&gt;<br>
+&lt;Button variant="danger"&gt;Excluir&lt;/Button&gt;<br>
+&lt;Button variant="primary" size="lg" /&gt;
+        </div>
+      </div>
+      <p class="section-desc" style="margin-top: var(--space-md);">✔ Tokens  ✔ Componentes  ✔ Variantes  ✔ Temas (dark/light)  ✔ Documentação</p>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var body = document.body;
+      var isDark = body.getAttribute('data-theme') === 'dark';
+      body.setAttribute('data-theme', isDark ? '' : 'dark');
+      this.setAttribute('aria-pressed', !isDark);
+      this.textContent = isDark ? 'Alternar tema escuro' : 'Alternar tema claro';
+    });
+  </script>
+</body>
+</html>

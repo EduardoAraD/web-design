@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botaagua FC — Futebol & e-Sports | Site Oficial</title>
+  <meta name="description" content="Botaagua FC — Time de futebol e e-Sports. Calendário, notícias, elenco, estádio Arena Pabussú. Ingressos e loja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Poppins:wght@400;500;600;700&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === DESIGN SYSTEM — Tons azuis (blue100, blue200, blue300) === */
+    :root {
+      --color-black: #000000;
+      --color-bg-dark: #030508;
+      --color-bg-surface: #050810;
+      --color-bg-elevated: #080c18;
+      --color-bg-card: #0e1328;
+      --color-white: #ffffff;
+      --color-primary: #EBEBEB;
+      --color-secondary: #9CA3AF;
+      --color-secondary-alt: #a1a1aa;
+      /* Azuis principais */
+      --color-blue100: #0E1647;
+      --color-blue200: #1D2766;
+      --color-blue300: #2D3C9F;
+      --color-accent: #2D3C9F;
+      --color-accent-soft: #5B6BBF;
+      --color-accent-light: #7B8FD9;
+      --color-accent-icon: #3D4FBF;
+      --color-button-dark: #1D2766;
+      --color-border: rgba(255, 255, 255, 0.06);
+      --color-border-strong: rgba(255, 255, 255, 0.1);
+      --color-badge-bg: rgba(45, 60, 159, 0.15);
+      --font-display: 'Rethink Sans', 'Poppins', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-ui: 'Poppins', sans-serif;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 40px;
+      --space-2xl: 60px;
+      --space-3xl: 100px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg-dark);
+      color: var(--color-primary);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* === HEADER / NAV === */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(3, 3, 3, 0.95);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .logo-wrap img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .logo-wrap span {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-white);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--color-white);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-blue300) 0%, var(--color-accent-soft) 100%);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 14px rgba(45, 60, 159, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(45, 60, 159, 0.5);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-white);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .nav.open { display: flex; flex-direction: column; width: 100%; }
+      .menu-toggle { display: block; }
+    }
+
+    /* === CONTAINER === */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .main {
+      padding-top: 80px;
+    }
+
+    /* === HERO === */
+    .hero {
+      padding: var(--space-3xl) 0;
+      background: linear-gradient(180deg, var(--color-bg-dark) 0%, var(--color-bg-surface) 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      background: var(--color-badge-bg);
+      border: 1px solid var(--color-accent-soft);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--color-accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--color-white);
+      margin: 0 0 var(--space-md);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--color-secondary);
+      margin: 0 0 var(--space-xl);
+      max-width: 52ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 0.6rem 1.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-blue300) 0%, var(--color-accent-soft) 100%);
+      color: var(--color-white);
+      box-shadow: 0 4px 14px rgba(45, 60, 159, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(45, 60, 159, 0.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1px solid var(--color-border-strong);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--color-accent-soft);
+      color: var(--color-accent-soft);
+    }
+
+    /* === SECTION HEADING === */
+    .section {
+      padding: var(--space-3xl) 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--color-white);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-desc {
+      color: var(--color-secondary);
+      margin-bottom: var(--space-xl);
+      max-width: 55ch;
+    }
+
+    /* === NEXT MATCH CARD (referência Vue NextMatch) === */
+    .next-match {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      max-width: 480px;
+      margin: 0 auto var(--space-2xl);
+    }
+
+    .next-match-badge {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-accent-soft);
+      margin-bottom: var(--space-lg);
+      text-align: center;
+    }
+
+    .next-match-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .next-match-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    .next-match-team img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+
+    .next-match-team span {
+      font-size: 0.9rem;
+      color: var(--color-secondary);
+      text-align: center;
+    }
+
+    .next-match-score {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--color-white);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .next-match-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--color-secondary);
+      font-size: 0.9rem;
+    }
+
+    .next-match-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .next-match .btn {
+      width: 100%;
+      margin-top: var(--space-lg);
+    }
+
+    /* === FEATURE CARDS (Futebol, Clube, Notícias, Loja) === */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .feature-card {
+      padding: var(--space-lg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--color-border-strong);
+    }
+
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: rgba(45, 60, 159, 0.2);
+      border: 1px solid rgba(45, 60, 159, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+      color: var(--color-accent);
+      font-size: 1.25rem;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--color-white);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--color-secondary);
+      margin: 0 0 var(--space-md);
+      line-height: 1.5;
+    }
+
+    .feature-card a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .feature-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* === NEWS CARDS (referência CardNews) === */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .news-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .news-card:hover {
+      border-color: var(--color-border-strong);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .news-card-body {
+      padding: var(--space-lg);
+    }
+
+    .news-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-white);
+      margin: 0 0 var(--space-sm);
+      line-height: 1.3;
+    }
+
+    .news-card p {
+      font-size: 0.875rem;
+      color: var(--color-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .news-card a {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-accent-soft);
+      display: inline-block;
+    }
+
+    .news-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* === CTA BLOCK === */
+    .cta-block {
+      text-align: center;
+      padding: var(--space-3xl) var(--space-lg);
+      background: linear-gradient(180deg, var(--color-bg-surface) 0%, var(--color-bg-dark) 100%);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .cta-block .section-heading {
+      margin-bottom: var(--space-md);
+    }
+
+    .cta-block .section-desc {
+      margin-bottom: var(--space-xl);
+    }
+
+    .cta-block .btn {
+      margin: 0 var(--space-sm);
+    }
+
+    /* === FOOTER === */
+    .footer {
+      background: var(--color-bg-card);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .footer-logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .footer-logo span {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--color-white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--color-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent-soft);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-secondary);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--color-accent-soft);
+      border-color: var(--color-accent-soft);
+    }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo-wrap">
+        <img src="https://github.com/EduardoAraD/assets/blob/main/league/logos/botaagua.png?raw=true" alt="Botaagua FC">
+        <span>Botaagua FC</span>
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Abrir menu" id="menu-toggle">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#clube">Clube</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#clube">Futebol</a>
+        <a href="#ingressos">Ingressos</a>
+        <a href="#loja">Loja</a>
+        <a href="https://www.instagram.com/botaagua_e_sport/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/channel/UCQrKvSleGDchZ0pWxFuPhxw" target="_blank" rel="noopener">YouTube</a>
+        <a href="#ingressos" class="nav-cta">Ingressos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Site oficial</span>
+        <h1 class="hero-title">Botaagua FC</h1>
+        <p class="hero-subtitle">Futebol e e-Sports. Siga o calendário, as notícias e garanta seu lugar na Arena Pabussú. Ingressos e loja oficial.</p>
+        <a href="#proximo-jogo" class="btn btn-primary">Próximo jogo</a>
+        <a href="#clube" class="btn btn-ghost" style="margin-left: var(--space-sm);">Conheça o clube</a>
+      </div>
+    </section>
+
+    <section class="section" id="proximo-jogo">
+      <div class="container">
+        <h2 class="section-heading">Próximo jogo</h2>
+        <p class="section-desc">Acompanhe data, local e adversário. Clique em "Saiba mais" para ver detalhes e estatísticas.</p>
+        <div class="next-match">
+          <p class="next-match-badge">UEFA Europa League — Oitavas de Final</p>
+          <div class="next-match-teams">
+            <div class="next-match-team">
+              <img src="https://www.staderennais.com/themes/custom/front/dist/assets/logos/e4559e21beb3a501450b.svg" alt="Stade Rennais" onerror="this.style.display='none'">
+              <span>Stade Rennais FC</span>
+            </div>
+            <span class="next-match-score">1 x 1</span>
+            <div class="next-match-team">
+              <img src="https://github.com/EduardoAraD/assets/blob/main/league/logos/botaagua.png?raw=true" alt="Botaagua FC">
+              <span>Botaagua FC</span>
+            </div>
+          </div>
+          <div class="next-match-meta">
+            <span>📅 14/04/2024 · 17h</span>
+            <span>📍 Stade Municipal</span>
+          </div>
+          <a href="#" class="btn btn-primary">Saiba mais</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clube">
+      <div class="container">
+        <h2 class="section-heading">Futebol & Clube</h2>
+        <p class="section-desc">Calendário de jogos, elenco, estádio e história. Tudo em um só lugar.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-card-icon">📅</div>
+            <h3>Calendário</h3>
+            <p>Veja todos os jogos do Botaagua FC. Próximas partidas e resultados.</p>
+            <a href="#">Ver calendário →</a>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon">👥</div>
+            <h3>Elenco</h3>
+            <p>Conheça os jogadores do time. Ficha e números da temporada.</p>
+            <a href="#">Ver elenco →</a>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon">🏟️</div>
+            <h3>Estádio</h3>
+            <p>Arena Pabussú. Como chegar, setores e informações para o torcedor.</p>
+            <a href="#">Ver estádio →</a>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon">📖</div>
+            <h3>História</h3>
+            <p>A trajetória do Botaagua FC. Conquistas e momentos marcantes.</p>
+            <a href="#">Ver história →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="noticias">
+      <div class="container">
+        <h2 class="section-heading">Notícias</h2>
+        <p class="section-desc">Últimas do clube: jogos, elenco e competições.</p>
+        <div class="news-grid">
+          <article class="news-card">
+            <img src="https://github.com/EduardoAraD/assets/blob/main/botaagua/news/1.jpeg?raw=true" alt="Botaagua vs Atalanta">
+            <div class="news-card-body">
+              <h3>Botaagua empata em casa e garante vaga nas Semi-finais</h3>
+              <p>Botaagua empata por 1 a 1 com o Atalanta e vai enfrentar o Olympique de Marseille nas semi-finais da UEFA Europa League.</p>
+              <a href="#">Ler mais →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <img src="https://github.com/EduardoAraD/assets/blob/main/league/logos/botaagua.png?raw=true" alt="Botaagua FC" style="object-fit: contain; background: var(--color-bg-elevated);">
+            <div class="news-card-body">
+              <h3>Botaagua FC nas competições</h3>
+              <p>Acompanhe o time na UEFA Europa League e nos campeonatos nacionais. Calendário e resultados.</p>
+              <a href="#">Ler mais →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div style="height: 180px; background: var(--color-bg-elevated); display: flex; align-items: center; justify-content: center; color: var(--color-secondary); font-size: 3rem;">🏆</div>
+            <div class="news-card-body">
+              <h3>Elenco e destaques da temporada</h3>
+              <p>Destaques do elenco, artilheiros e assistências. Números da temporada.</p>
+              <a href="#">Ler mais →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-block" id="ingressos">
+      <div class="container">
+        <h2 class="section-heading">Garanta seu lugar na Arena Pabussú</h2>
+        <p class="section-desc">Ingressos para os próximos jogos e itens oficiais na loja.</p>
+        <a href="#" class="btn btn-primary">Ver ingressos</a>
+        <a href="#loja" class="btn btn-ghost">Ir para a loja</a>
+      </div>
+    </section>
+
+    <section class="section" id="loja">
+      <div class="container">
+        <h2 class="section-heading">Loja oficial</h2>
+        <p class="section-desc">Camisas, acessórios e produtos com a marca Botaagua FC.</p>
+        <div class="features-grid" style="max-width: 600px;">
+          <div class="feature-card">
+            <div class="feature-card-icon">🛒</div>
+            <h3>Loja</h3>
+            <p>Compre na loja oficial do Botaagua FC.</p>
+            <a href="#">Acessar loja →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">
+        <img src="https://github.com/EduardoAraD/assets/blob/main/league/logos/botaagua.png?raw=true" alt="Botaagua FC">
+        <span>Botaagua FC</span>
+      </a>
+      <div class="footer-links">
+        <a href="#clube">Clube</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#clube">Futebol</a>
+        <a href="#ingressos">Ingressos</a>
+        <a href="#loja">Loja</a>
+        <a href="#clube">História</a>
+        <a href="#clube">Elenco</a>
+        <a href="#clube">Estádio</a>
+        <a href="#proximo-jogo">Calendário</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/botaagua_e_sport/" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="https://www.youtube.com/channel/UCQrKvSleGDchZ0pWxFuPhxw" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <p class="footer-copy">© Botaagua FC. Landing baseada no design system Asimov e nos projetos VueJS e Botaagua.</p>
+  </footer>
+
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', function () {
+      document.getElementById('nav').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
